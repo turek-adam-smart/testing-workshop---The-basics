@@ -14,6 +14,7 @@ const jestExtended = require('jest-extended')
 // ⓷ Within the terminal, type the letter 'p', this allows you to filter tests by the file name. Now type this file name and click 'Enter'
 // 💡Another option - If you prefer not to run tests in Watch mode, just type 'npm test -- mission'
 
+
 test('👶🏽 This is a playground test 🚂', () => {
     expect(true).toBe(true);
 });
@@ -26,19 +27,20 @@ test('👶🏽 This is a playground test 🚂', () => {
 // 💡 TIP: At minimum your assertion might look like: expect(true).toBe(true)
 // 💡 Try multiple assertions type to get familiar with the expect API
 
-test('My first test', () => {
-    expect(true).toBe(true);
-})
+
 
 // ✅ TASK: Test the 'validateUser' method of the 'usersService': Ensure that when no 'name' property is provided, 
 //    the response 'succeeded' property is false. Remember the fail-first principle, ensure the test fail when appropriate
 // 💡 TIP: Here's a valid user object to pass. Remove the property name from this object.
-const user = {
+
+
+const userExample = {
     name: 'Kent',
     familyName: 'Beck',
     zipCode: '32486-01',
     address: 'Moonlight road 181, Alaska'
 };
+
 
 
 // ✅ TASK: Use the AAA pattern in the test you just coded above ☝🏻
