@@ -3,31 +3,16 @@ const util = require('util');
 const bodyParser = require('body-parser');
 const ProductsService = require('./products-service');
 
-let serverConnection;
+// A typical Express setup
+const expressApp = express();
+const router = express.Router();
+expressApp.use(bodyParser.json());
+expressApp.use('/product', router);
+defineAllRoutes(router);
+expressApp.listen(3000);
 
-const startAPI = () => {
-    return new Promise((resolve, reject) => {
-        // A typical Express setup
-        const expressApp = express();
-        const router = express.Router();
-        expressApp.use(bodyParser.urlencoded({
-            extended: true,
-        }));
-        expressApp.use(bodyParser.json());
-        expressApp.use('/product', router);
-        defineAllRoutes(router);
-        //The connection is open, we can return the Express app to the caller
-        serverConnection = expressApp.listen(() => {
-            return resolve(expressApp);
-        })
-    });
-};
-
-const stopAPI = async () => {
-    serverConnection.close();
-}
-
-const defineAllRoutes = (router) => {
+// Define the routes
+function defineAllRoutes(router) {
     router.post('/', async (req, res, next) => {
         try {
             console.log(`Products API was called to add new product ${util.inspect(req.body)}`);
@@ -56,14 +41,4 @@ const defineAllRoutes = (router) => {
     });
 }
 
-process.on('uncaughtException', () => {
-    console.log('Error occured!');
-    // a log of other logic here
-    // and here
-    console.log('Error occured!');
-});
-
-module.exports = {
-    startAPI,
-    stopAPI
-};
+module.exports = expressApp;
